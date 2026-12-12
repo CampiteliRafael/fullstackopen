@@ -7,9 +7,11 @@ const config = require('../utils/config')
 loginRouter.post('/', async (request, response) => {
   const { username, password } = request.body
 
-  const user = await User.findOne({ username })
-  const passwordCorrect = user
-    ? await bcrypt.compare(password || '', user.passwordHash)
+  const user = typeof username === 'string'
+    ? await User.findOne({ username })
+    : null
+  const passwordCorrect = user && typeof password === 'string'
+    ? await bcrypt.compare(password, user.passwordHash)
     : false
 
   if (!user || !passwordCorrect) {
