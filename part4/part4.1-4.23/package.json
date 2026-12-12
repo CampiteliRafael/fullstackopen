@@ -3,14 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "description": "Full Stack Open part 4 Blog List API",
-  "main": "index.js",
+  "main": "backend/index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js"
+    "start": "node backend/index.js",
+    "dev": "node --watch backend/index.js",
+    "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.16.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.1"
   }
 }
