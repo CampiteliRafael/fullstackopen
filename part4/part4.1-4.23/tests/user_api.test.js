@@ -4,7 +4,6 @@ const bcrypt = require('bcryptjs')
 const supertest = require('supertest')
 const app = require('../backend/app')
 const User = require('../backend/models/user')
-const Blog = require('../backend/models/blog')
 const {
   testDatabaseAvailable,
   connectToDatabase,
