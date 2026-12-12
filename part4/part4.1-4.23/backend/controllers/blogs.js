@@ -61,7 +61,7 @@ blogsRouter.delete('/:id', middleware.userExtractor, async (request, response) =
     return response.status(404).json({ error: 'blog not found' })
   }
 
-  if (blog.user.toString() !== request.user._id.toString()) {
+  if (!blog.user || blog.user.toString() !== request.user._id.toString()) {
     return response.status(403).json({
       error: 'only the creator can delete this blog',
     })
