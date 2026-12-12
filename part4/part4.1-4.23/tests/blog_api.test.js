@@ -80,6 +80,18 @@ describe('Blog API', { skip: !testDatabaseAvailable }, () => {
     assert.strictEqual(blogs.length, 1)
   })
 
+  test('returns the correct number of blogs in the list', async () => {
+    await createBlog().expect(201)
+    await createBlog(ownerToken, {
+      title: 'Another blog',
+      url: 'https://example.com/another',
+    }).expect(201)
+
+    const response = await api.get('/api/blogs').expect(200)
+
+    assert.strictEqual(response.body.length, 2)
+  })
+
   test('uses id instead of _id in blog responses', async () => {
     const response = await createBlog().expect(201)
 
