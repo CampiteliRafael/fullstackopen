@@ -3,8 +3,6 @@ const assert = require('node:assert/strict')
 const jwt = require('jsonwebtoken')
 const supertest = require('supertest')
 const app = require('../backend/app')
-const User = require('../backend/models/user')
-const Blog = require('../backend/models/blog')
 const { SECRET } = require('../backend/utils/config')
 const {
   testDatabaseAvailable,
